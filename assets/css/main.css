@@ -556,18 +556,15 @@ html:root.colorize-new-wave-page[data-pulsecolor-minimal-vibe]:has([class*="Vibe
   flex-shrink: 0;
 }
 
-/* Do not re-center the primary trigger when its secondary action appears. */
-html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_context__"] > [data-test-id="RESET_VIBE_CONTEXT_BUTTON"] {
-  position: absolute !important;
-  inset: 50% auto auto calc(100% + 4px);
-  translate: 0 -50%;
-  transition: opacity 160ms ease-out, visibility 0s !important;
+/* Keep the native reset action beside the selected wave preset. */
+html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_context__"]:has(> [data-test-id="RESET_VIBE_CONTEXT_BUTTON"]) {
+  justify-content: center !important;
+  column-gap: .35rem !important;
 }
-html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_context__"]:not([data-pc-vibe-context-open]) > [data-test-id="RESET_VIBE_CONTEXT_BUTTON"] {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transition: opacity 160ms ease-out, visibility 0s 160ms !important;
+html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_context__"] > [data-test-id="RESET_VIBE_CONTEXT_BUTTON"] {
+  position: relative !important;
+  inset: auto !important;
+  flex-shrink: 0;
 }
 
 /* Settings and playback stay separate, simultaneously usable surfaces. */
