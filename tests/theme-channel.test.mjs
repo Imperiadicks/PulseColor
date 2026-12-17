@@ -10,12 +10,11 @@ test('Visual and AudioCore share the bounded settings they consume',async()=>{
   const catalogIds=catalog.sections.flatMap(section=>section.items.map(item=>item.id));
   const visualSurfaceKey='hideWindowButtons';
   assert.ok(catalogIds.includes(visualSurfaceKey),'Window buttons remain a user setting');
-  const visualLocalKeys=new Set(['onlyPlayerLyrics','waveToolbarAboveDev']);
-  for (const id of visualLocalKeys) assert.ok(catalogIds.includes(id),`${id} remains a user setting`);
 
   // The mod-source switch and fixed defaults also cross the bridge.
   const expectedVisual=new Set([
-    ...catalogIds.filter(id=>!visualLocalKeys.has(id)),
+    // Applied directly to the document by Visual.
+    ...catalogIds.filter(id=>!['lyricsLetterLiftEnabled','waveLightingMode'].includes(id)),
     ...Object.keys(FIXED_SETTINGS),
     'waveUseModSettings',
   ]);
