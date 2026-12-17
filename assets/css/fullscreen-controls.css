@@ -29,16 +29,6 @@ html:root:root [data-test-id="FULLSCREEN_PLAYER_MODAL"]:not([data-pc-fullscreen-
     width: calc(50% + var(--pc-fs-lyrics-extra));
 }
 
-/* Centre the lyrics column and give scaled lines room in wide windows. */
-html:root:root [data-pc-fullscreen-layout="controls"] [class*="FullscreenPlayerDesktopContent_additionalContent"]:has([class*="SyncLyrics_root"]) {
-    position: absolute !important;
-    inset: 64px auto 240px 50% !important;
-    width: min(1280px, calc(100% - clamp(24px, 5vw, 64px))) !important;
-    height: auto !important;
-    transform: translateX(-50%) !important;
-    translate: none !important;
-    overflow: hidden !important;
-}
 html:root:root [data-pc-fullscreen-layout="controls"] :is([class*="FullscreenPlayerDesktopContent_syncLyrics"], [data-test-id="SYNC_LYRICS_CONTENT"]) {
     width: 100% !important;
     height: 100% !important;
@@ -796,4 +786,66 @@ html:root [data-pc-fullscreen-layout="controls"][data-pc-fullscreen-split] [clas
         width: 64px !important;
         height: 64px !important;
     }
+}
+
+/* A stable bottom dock and scrollable upper panes share the same clearance.
+   The native queue stays mounted and retains all its own controls. */
+html:root:root [data-pc-fullscreen-layout="controls"] {
+    --pc-fs-dock-bottom: clamp(24px, 7vh, 80px);
+    --pc-fs-dock-height: 188px;
+    --pc-fs-panes-top: clamp(44px, 8dvh, 72px);
+    --pc-fs-panes-bottom: calc(var(--pc-fs-dock-bottom) + var(--pc-fs-dock-height) + 10px);
+    --pc-fs-pane-margin: clamp(12px, 3vw, 48px);
+}
+@media (min-width:1200px) {
+    html:root:root [data-pc-fullscreen-layout="controls"] { --pc-fs-dock-height: 152px; }
+}
+html:root:root [data-pc-fullscreen-layout="controls"] [class*="FullscreenPlayerDesktopContent_fullscreenContent__"] {
+    anchor-name: --pc-fullscreen-dock;
+    z-index: 4 !important;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] :is(
+    [class*="FullscreenPlayerDesktopContent_additionalContent__"],
+    .lrclib-native-fallback,
+    [data-pc-fs-queue-lyrics]
+) {
+    box-sizing: border-box;
+    position: absolute !important;
+    inset: var(--pc-fs-panes-top) var(--pc-fs-pane-margin) var(--pc-fs-panes-bottom) var(--pc-fs-pane-margin) !important;
+    inset-block-end: max(var(--pc-fs-panes-bottom), anchor(--pc-fullscreen-dock top, 0px) + 10px) !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    transform: none !important;
+    overflow: hidden !important;
+    contain: layout paint;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] :is([class*="FullscreenPlayerDesktopContent_additionalContent__"], .lrclib-native-fallback) {
+    translate: none !important;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] [class*="FullscreenPlayerDesktopContent_additionalContent__"]:has(> [data-test-id="PLAY_QUEUE"]) {
+    inset-inline-start: calc(50% + 8px) !important;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] [data-test-id="PLAY_QUEUE"] {
+    block-size: 100% !important;
+    max-block-size: 100% !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"][data-pc-fs-queue] :is(.lrclib-native-fallback, [data-pc-fs-queue-lyrics]) {
+    inset-inline-end: calc(50% + 8px) !important;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] [data-pc-fs-queue-lyrics] {
+    overflow: auto !important;
+}
+
+html:root:root [data-pc-fullscreen-layout="controls"] [class*="FullscreenPlayerDesktopContent_root__"]:has(> .lrclib-native-fallback) > [data-pc-fs-queue-lyrics] {
+    display: none !important;
 }
