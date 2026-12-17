@@ -357,6 +357,56 @@ html:root :is(button,[role="button"],a[href]) :is(svg,use,path) {
   background: none !important;
 }
 
+/* Playlist headers sometimes mix primary and secondary native variants. */
+[class*="PageHeaderPlaylist_mainControls__"] button,
+[class*="StickyHeaderPlaylist_"] :is([data-test-id="PLAY_BUTTON"], [data-test-id="PAUSE_BUTTON"],
+  [data-test-id="PIN_BUTTON"], [data-test-id="PLAYLIST_HEADER_CONTEXT_MENU_BUTTON"], [data-test-id="PLAYLIST_HEADER_DOWNLOAD_BUTTON"]) {
+  background: var(--ym-controls-color-secondary-default-enabled) !important;
+}
+
+[class*="PageHeaderPlaylist_mainControls__"] button:is(:hover, :focus-visible):not(:disabled),
+[class*="StickyHeaderPlaylist_"] :is([data-test-id="PLAY_BUTTON"], [data-test-id="PAUSE_BUTTON"],
+  [data-test-id="PIN_BUTTON"], [data-test-id="PLAYLIST_HEADER_CONTEXT_MENU_BUTTON"], [data-test-id="PLAYLIST_HEADER_DOWNLOAD_BUTTON"]):is(:hover, :focus-visible):not(:disabled) {
+  background: var(--ym-controls-color-secondary-default-hovered) !important;
+}
+
+/* Playlist Folder participates in the sidebar's available height. Its own
+   scrollport, DnD controls and mosaic artwork remain owned by the addon. */
+aside [class*="NavbarDesktop_root__"]:has([data-ps-playlist-folders-mount]) > [class*="NavbarDesktop_scrollableContainer__"] {
+  /* The native pins should take the leftover height, not squeeze the
+     folder's independently sized scrollport down to zero. */
+  flex-basis: 0 !important;
+  min-block-size: 0 !important;
+}
+
+aside [data-ps-playlist-folders-mount] .ps-playlist-folders {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  color: var(--ym-controls-color-primary-text-enabled);
+}
+
+aside [data-ps-playlist-folders-mount] .ps-playlist-folders__scroll {
+  scrollbar-gutter: auto;
+  overscroll-behavior-y: contain;
+}
+
+aside[class*="Navbar_root_collapsed__"] [data-ps-playlist-folders-mount] .ps-playlist-folders {
+  inline-size: min(100% - 8px, 56px);
+  margin-inline: auto;
+}
+
+aside [data-ps-playlist-folders-mount] :is(.ps-playlist-folders__folder-badge, .ps-playlist-folders__folder-mosaic) {
+  background-color: var(--ym-controls-color-secondary-default-enabled);
+}
+
+.ps-folders-menu,
+.ps-folder-editor,
+.ps-folder-picker {
+  color: var(--ym-controls-color-primary-text-enabled);
+  background-color: var(--ym-background-color-primary-enabled-popover);
+  border-color: var(--ym-controls-color-primary-outline-enabled);
+}
+
 .PlayerBarDesktopWithBackgroundProgressBar_player__ASKKs,
 .Content_rootOld__g85_m,
 .Content_main__8_wIa,

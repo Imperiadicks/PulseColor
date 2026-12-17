@@ -925,13 +925,15 @@ html:root [data-test-id="PIN_ITEM"]:is(:hover, :focus-within):not([aria-disabled
         scale: 1.04;
     }
 }
-/* Only the native generic wave orb. Artist/user/playlist covers stay intact.
+/* Only the generic wave orb, including entries inside Playlist Folder. Custom covers stay intact.
    The direct image-src condition cannot be invalidated by Swiper's classes. */
-html:root [data-test-id="PIN_COVER"] [class*="PlayButtonWithCover_cover__"]:has(> img[src*="/get-music-misc/"][src*="/img.64426e"]) {
+html:root [data-test-id="PIN_COVER"] [class*="PlayButtonWithCover_cover__"]:has(> img[src*="/get-music-misc/"][src*="/img.64426e"]),
+html:root .ps-playlist-folders__cover[data-wave="true"]:has(> img[src*="/get-music-misc/"][src*="/img.64426e"]) {
     isolation: isolate;
     background: var(--ym-controls-color-primary-text-hovered) !important;
 }
-html:root [data-test-id="PIN_COVER"] img[src*="/get-music-misc/"][src*="/img.64426e"] {
+html:root [data-test-id="PIN_COVER"] img[src*="/get-music-misc/"][src*="/img.64426e"],
+html:root .ps-playlist-folders__cover[data-wave="true"] > img[src*="/get-music-misc/"][src*="/img.64426e"] {
     filter: grayscale(1) !important;
     mix-blend-mode: luminosity;
 }
