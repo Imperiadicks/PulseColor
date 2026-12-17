@@ -127,7 +127,7 @@ html:root :is([data-test-id="VIBE_DISCOVERY_ITEM"], [data-test-id="NEUROMUSIC_BL
 
 /* One shared surface, only on outer shells: do not stack opacity on children. */
 
-html:root:root [class*="CommonLayout_root"]> :is(aside, [class*="Content_root"]),
+html:root:root :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > :is(aside, [class*="Content_root"]),
 html:root:root [class*="PlayerBarDesktopWithBackgroundProgressBar_root__"] {
     background: color-mix(in srgb, var(--ym-background-color-secondary-enabled-blur) clamp(0%, var(--pulsecolor-panel-opacity, 10%), 20%), transparent) !important;
 }
@@ -167,21 +167,21 @@ html:root:root [class*="PlayerBarDesktopWithBackgroundProgressBar_root__"] {
     box-shadow: inset 0 10px 30px rgba(0, 0, 0, .6) !important;
 }
 
-html:root:root [class*="CommonLayout_root"]> :is(aside, [class*="Content_root"]) {
+html:root:root :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > :is(aside, [class*="Content_root"]) {
     outline: 1px solid var(--pc-shell-outline, var(--color-light-1)) !important;
     outline-offset: -1px;
     border-color: var(--pc-shell-outline, var(--color-light-1)) !important;
     border-radius: var(--ym-layout-border-radius, 12px);
 }
-html:root:root [class*="CommonLayout_root"]>aside {
+html:root:root :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > aside {
     box-shadow: none !important;
 }
 
 /* One matte surface for sidebar, content and the ordinary bottom player. */
-html:root:root body[data-pc-vibe-appearance="light"] [class*="CommonLayout_root"]> :is(aside, [class*="Content_root"]) {
+html:root:root body[data-pc-vibe-appearance="light"] :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > :is(aside, [class*="Content_root"]) {
     --pc-shell-outline: var(--color-dark-1) !important;
 }
-html:root:root body[data-pc-vibe-appearance="light"] [class*="CommonLayout_root"]> :is(aside, [class*="Content_root"]),
+html:root:root body[data-pc-vibe-appearance="light"] :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > :is(aside, [class*="Content_root"]),
 html:root:root body[data-pc-vibe-appearance="light"] [class*="PlayerBarDesktopWithBackgroundProgressBar_root__"] {
     background: color-mix(in srgb, var(--color-dark-3) clamp(0%, var(--pulsecolor-panel-opacity, 10%), 20%), transparent) !important;
 }
@@ -484,7 +484,7 @@ html:root :is(body[data-pc-vibe-appearance="light"], body.ym-light-theme) :is(
 
 /* The full wordmark already includes the star. The native compact logo must
    not overlay its black disc on the expanded sidebar in light appearance. */
-html:root [class*="CommonLayout_root"]>aside:not([class*="Navbar_root_collapsed"])
+html:root :is([class*="CommonLayout_root"], [class*="CommonLayout_root"] > :where([class*="CommonLayout_desktopNavbarContainer__"])) > aside:not([class*="Navbar_root_collapsed"])
   [class*="NavbarDesktop_logoLink"] svg:has(>use[*|href$="#musicLogo"]) {
     display: none !important;
 }
@@ -903,8 +903,37 @@ html:root main[class*="Content_main"] :is(
     inherits: false;
     initial-value: 0px;
 }
-html:root [data-pc-header-viewport] {
+@property --pc-header-scrollport-inset {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+html:root [data-pc-header-viewport]:not([data-pc-header-native-clip]) {
     clip-path: inset(max(0px, var(--pc-header-clip, 0px)) 0 0) !important;
+}
+html:root main[class*="Content_main"] [data-pc-header-scrollport] {
+    margin-block-start: var(--pc-header-scrollport-inset) !important;
+    block-size: calc(100% - var(--pc-header-scrollport-inset)) !important;
+    overflow-anchor: none;
+}
+html:root main[class*="Content_main"] [data-virtuoso-scroller][data-pc-header-scrollport] {
+    margin-block-start: 0 !important;
+    inset-block-start: var(--pc-header-scrollport-inset) !important;
+}
+html:root main[class*="Content_main"] > [data-pc-header-scrollport]
+    [data-test-id="STICKY_HEADER"][class*="_scrolling__"] {
+    top: 0 !important;
+    translate: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+/* The landing page swaps from its in-flow tabs to a separate pinned copy.
+   Don't let the old pinned copy fade over the in-flow title on return. */
+html:root main[class*="Content_main"] > [data-test-id="LANDING_PAGE"]
+    [data-test-id="STICKY_HEADER"]:not([class*="_scrolling__"]) {
+    visibility: hidden !important;
+    transition: none !important;
 }
 
 /* Stable semantic pins: no changes to native links, drag handles or artwork. */

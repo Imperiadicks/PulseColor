@@ -10,9 +10,149 @@ html[data-pc-vibe-menu-background] [data-floating-ui-portal]:has([data-test-id="
     flex-shrink: 0;
 }
 
+/* Restoring focus after fullscreen can scroll even an overflow:hidden
+   container. Only Swiper and the inner panels should own scrolling here. */
+html.colorize-new-wave-page [class*="VibePage_root__"] {
+    overflow: clip !important;
+}
+
+/* YM puts the right gutter on main and cancels it on the outer grid item.
+   The themed border belongs to the outer item, so let grid padding own it. */
+html.colorize-new-wave-page[data-pc-wave-toolbar-enabled] [class*="CommonLayout_root"] > [class*="Content_root_newVibe__"],
+html.colorize-new-wave-page[data-pc-wave-toolbar-enabled] [class*="Content_root_newVibe__"] > [class*="Content_main_newVibe__"] {
+    margin-inline-end: 0 !important;
+}
+
+@media (max-width: 900px) {
+    html.colorize-new-wave-page [data-test-id="WHEEL_DESKTOP"] [class*="WheelItem_root__"] {
+        column-gap: 8px;
+    }
+
+    html.colorize-new-wave-page [data-test-id="WHEEL_DESKTOP"] [class*="WheelItem_root__"]:not([class*="WheelItem_root_withDesktopMenu__"]) {
+        padding-inline-end: 4px;
+    }
+
+    html.colorize-new-wave-page [data-test-id="WHEEL_DESKTOP"] [class*="WheelItem_title__"] {
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+}
+
+/* The desktop controls have intrinsic button widths larger than the player
+   column in a narrow two-column window. Keep the native hit targets circular. */
+@media (max-width: 1050px) {
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [class*="VibePlayerControls_root__"] {
+        --pc-vibe-button-gap: 4px;
+        --pc-vibe-button-size: min(56px, calc((100% - 6 * var(--pc-vibe-button-gap) - 6px) / 7));
+        inline-size: min(100%, 29rem) !important;
+        min-inline-size: 0 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: var(--pc-vibe-button-gap) !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [class*="VibePlayerControls_root__"] > button {
+        display: grid !important;
+        place-items: center !important;
+        flex: 0 1 var(--pc-vibe-button-size) !important;
+        inline-size: var(--pc-vibe-button-size) !important;
+        max-inline-size: none !important;
+        min-inline-size: 0 !important;
+        block-size: auto !important;
+        min-block-size: 0 !important;
+        aspect-ratio: 1;
+        margin-inline: 0 !important;
+        padding: 0 !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [class*="VibePlayerControls_root__"] > [class*="VibePlayerControls_playButton__"] {
+        flex-basis: calc(var(--pc-vibe-button-size) + 6px) !important;
+        inline-size: calc(var(--pc-vibe-button-size) + 6px) !important;
+    }
+
+}
+
+/* Keep playback on one row and put the two secondary actions beneath it.
+   CSS only: the same buttons stay mounted with their existing state. */
+@media (768px <= width <= 900px) {
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"]
+    [class*="VibePlayerControls_root__"]:has(> [data-pc-vibe-action="queue"]):has(> [data-pc-vibe-action="lyrics"]) {
+        display: grid !important;
+        grid-template-columns: repeat(10, minmax(0, 32px));
+        justify-items: center;
+        gap: 5px 0 !important;
+        reading-flow: grid-rows;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"]
+    [class*="VibePlayerControls_root__"]:has(> [data-pc-vibe-action="queue"]):has(> [data-pc-vibe-action="lyrics"]) > button {
+        grid-row: 1;
+        grid-column: span 2;
+        inline-size: min(56px, calc(100% - 4px)) !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"]
+    [class*="VibePlayerControls_root__"]:has(> [data-pc-vibe-action="queue"]):has(> [data-pc-vibe-action="lyrics"]) > [class*="VibePlayerControls_playButton__"] {
+        inline-size: min(62px, calc(100% - 2px)) !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"]
+    [class*="VibePlayerControls_root__"]:has(> [data-pc-vibe-action="queue"]):has(> [data-pc-vibe-action="lyrics"]) > [data-pc-vibe-action] {
+        grid-row: 2;
+        grid-column: var(--pc-action-column) / span 2;
+        inline-size: min(44px, calc(100% - 4px)) !important;
+    }
+    [data-pc-vibe-action="queue"] { --pc-action-column: 4; }
+    [data-pc-vibe-action="lyrics"] { --pc-action-column: 6; }
+}
+
+/* Short desktop windows need a dedicated strip for the bottom badges.
+   The cover/artist stage yields first, not the third row of controls. */
+@media (height <= 800px) {
+    html.colorize-new-wave-page [data-test-id="VIBE_META"] {
+        padding-block-end: 50px !important;
+        box-sizing: border-box;
+    }
+}
+
+@media (768px <= width <= 900px) and (height <= 650px) {
+    html.colorize-new-wave-page [data-test-id="VIBE_META"] [class*="VibePage_entityMetaBody__"] {
+        min-block-size: 0 !important;
+        flex: 1 1 0 !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_META"] [class*="VibePage_artistCover__"] {
+        max-block-size: min(100%, 22dvh) !important;
+        max-inline-size: 100% !important;
+        object-fit: contain;
+    }
+
+    html.colorize-new-wave-page [class*="VibePage_playerBlock__"] {
+        min-block-size: max-content;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] {
+        --pc-short-vibe-cover: clamp(42px, 12dvh, 68px);
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [class*="VibePage_albumCover__"] {
+        inset-block: auto calc(100% + 10px) !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [data-test-id="VIBE_ALBUM_COVER"] {
+        inline-size: var(--pc-short-vibe-cover) !important;
+        block-size: var(--pc-short-vibe-cover) !important;
+    }
+
+    html.colorize-new-wave-page [data-test-id="VIBE_PLAYERBAR"] [class*="VibePlayerControls_root__"] {
+        margin-block-start: 10px !important;
+    }
+}
+
 /* One surface recipe for every Vibe player control and its track/progress pill.
    Keep the progress ::before fill and the native disabled/text/icon states. */
 html:root:root [data-test-id="VIBE_PLAYERBAR"] :is(button, [class*="VibePlayerbarMeta_center__"], [class*="VibePlayerbarTimecodeContent_center__"]),
+html:root:root [data-test-id="VIBE_PAGE_CONTEXT_BLOCK"] :is([data-test-id="VIBE_PAGE_CONTEXT_MENU_BUTTON"], [data-test-id="RESET_VIBE_CONTEXT_BUTTON"], [data-pc-vibe-settings]),
 html:root:root[data-pulsecolor-minimal-vibe] :is([data-pc-vibe-settings], [data-test-id="VIBE_SETTINGS_BLOCK"]),
 html:root:root.colorize-new-wave-page:not([data-pc-dev-fullscreen]) :is(
     [class*="MainPage_betaSlot_newVibe"] :is(button, [class*="MainPage_beta__"]),
@@ -22,25 +162,46 @@ html:root:root.colorize-new-wave-page:not([data-pc-dev-fullscreen]) :is(
     background-color: color-mix(in srgb, var(--ym-controls-color-primary-outline-enabled) 65%, transparent) !important;
 }
 
+html:root [data-pc-vibe-settings] [data-pc-vibe-chevron] {
+    transform: rotate(0deg);
+    transition: transform 220ms ease;
+}
+
+/* Use the player button surface, including its unfiltered backdrop. */
+html:root:root [data-test-id="VIBE_PAGE_CONTEXT_BLOCK"] :is(
+    [data-test-id="VIBE_PAGE_CONTEXT_MENU_BUTTON"],
+    [data-test-id="RESET_VIBE_CONTEXT_BUTTON"],
+    [data-pc-vibe-settings]
+) {
+    background-image: none !important;
+    backdrop-filter: none !important;
+}
+html:root [data-pc-vibe-settings][aria-expanded="true"] [data-pc-vibe-chevron] {
+    transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root [data-pc-vibe-settings] [data-pc-vibe-chevron] { transition: none; }
+}
+
 [data-pc-wave-toolbar] { display: none; }
 
 html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [data-pc-wave-toolbar-source] {
     display: none !important;
 }
 
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) {
+html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) {
     --pc-wave-shell-gutter: .75rem;
 }
 
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="CommonLayout_root"][class*="DefaultLayout_root_applicationPreserveTitleBar"] {
+html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="CommonLayout_root"][class*="DefaultLayout_root_applicationPreserveTitleBar"] {
     padding: var(--pc-wave-shell-gutter) !important;
 }
 
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen], [data-pulsecolor-minimal-vibe]) [class*="CommonLayout_root"][class*="DefaultLayout_root_applicationPreserveTitleBar"] {
+html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen], [data-pulsecolor-minimal-vibe]) [class*="CommonLayout_root"][class*="DefaultLayout_root_applicationPreserveTitleBar"] {
     column-gap: var(--pc-wave-shell-gutter) !important;
 }
 
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="TitleBar_root"]::after {
+html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="TitleBar_root"]::after {
     top: calc(var(--pc-wave-shell-gutter) + .45rem);
     transform: translateX(-50%);
 }
@@ -59,21 +220,19 @@ html[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [data-pc-wave-t
     display: flex;
     flex-direction: column;
     gap: 8px;
-    animation: pc-toolbar-column-in 220ms cubic-bezier(.22, 1, .36, 1) both;
     -webkit-app-region: no-drag;
 }
 
 /* Reserve room on the right so both controls follow dev in the same row. */
-html:not(.colorize-new-wave-page)[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="DevPanel_root"] {
+html:is([data-pulsecolor-layout="compact"], :not(.colorize-new-wave-page):not([data-pulsecolor-layout="expanded"]))[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [class*="DevPanel_root"] {
     inset-inline-end: calc(0.3125rem + 80px) !important;
 }
 
-html:not(.colorize-new-wave-page)[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [data-pc-wave-toolbar] {
+html:is([data-pulsecolor-layout="compact"], :not(.colorize-new-wave-page):not([data-pulsecolor-layout="expanded"]))[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) [data-pc-wave-toolbar] {
     left: calc(anchor(right, calc(100vw - 85px)) + 8px);
     top: anchor(center, calc(100dvh - 20px));
     translate: 0 -50%;
     flex-direction: row;
-    animation-name: pc-toolbar-row-in;
 }
 
 /* CSS anchor coordinates do not include the dev wrapper's translateY(-50%). */
@@ -95,14 +254,14 @@ html.colorize-new-wave-page[data-pc-dev-present]:not([data-pulsecolor-layout="co
     transition: background-color 180ms ease, color 180ms ease, scale 160ms ease;
 }
 
-html:not(.colorize-new-wave-page) [data-pc-wave-toolbar] > button {
+html:is([data-pulsecolor-layout="compact"], :not(.colorize-new-wave-page):not([data-pulsecolor-layout="expanded"])) [data-pc-wave-toolbar] > button {
     block-size: 30px;
     border-radius: var(--ym-radius-size-s, 8px);
 }
 
 /* These buttons sit across different layers of the player frame. A shared
    opaque surface keeps the backdrop from changing their apparent density. */
-html:root:not(.colorize-new-wave-page)[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) :is([data-pc-wave-toolbar], [class*="DevPanel_root"]) > button {
+html:root:is([data-pulsecolor-layout="compact"], :not(.colorize-new-wave-page):not([data-pulsecolor-layout="expanded"]))[data-pc-wave-toolbar-enabled]:not([data-pc-dev-fullscreen]) :is([data-pc-wave-toolbar], [class*="DevPanel_root"]) > button {
     background-color: color-mix(in srgb,
         rgb(from var(--ym-controls-color-primary-text-enabled, #ddd) r g b / 1) 16%,
         rgb(from var(--ym-background-color-primary-enabled-content, #171214) r g b / 1)
@@ -125,16 +284,7 @@ html:root[data-pc-wave-toolbar-enabled] [data-pc-wave-toolbar] [fill="currentCol
 html:root[data-pc-wave-toolbar-enabled] [data-pc-wave-toolbar] [stroke="currentColor"] { stroke: currentColor !important; }
 [data-pc-wave-toolbar] > button:active { scale: .94; }
 
-@keyframes pc-toolbar-column-in {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
-}
-@keyframes pc-toolbar-row-in {
-    from { opacity: 0; transform: translateX(-6px); }
-    to { opacity: 1; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-    html[data-pc-wave-toolbar-enabled] [data-pc-wave-toolbar] { animation: none; }
     [data-pc-wave-toolbar] > button { transition: none; }
 }
 
