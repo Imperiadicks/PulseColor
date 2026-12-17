@@ -1,8 +1,15 @@
 /* ─────────────────── Общие доработки интерфейса ─────────────────── */
 /* Keep the window's drag region and PulseSync controls above the full player. */
-html:root:has([data-test-id="FULLSCREEN_PLAYER_MODAL"]) [class*="TitleBar_root__"] {
+html:root[data-pc-fullscreen-mounted] [class*="TitleBar_root__"] {
   z-index: calc(var(--ym-z-index-overlay, 100) + 1);
   background-color: transparent !important;
+}
+
+/* Swiper already computes viewport membership. Skip the inner card trees
+   outside it without changing slide sizes, transforms, or pointer input. */
+[data-test-id="WHEEL_DESKTOP"].swiper-watch-progress:has(> .swiper-wrapper > .swiper-slide-visible)
+  > .swiper-wrapper > .swiper-slide:not(.swiper-slide-visible, :focus-within) > * {
+  content-visibility: hidden;
 }
 
 html:root [class*="TitleBar_root"]::after {
@@ -597,15 +604,15 @@ html:root[data-pulsecolor-minimal-vibe] :is([class*="VibePage_player__"], [class
 
 /* YM's narrow scene already centers the player and can leave the desktop
    grid with an intrinsic (titlebar-only) height. Keep the whole scene usable. */
-html.colorize-new-wave-page:has([class*="VibePage_context_mobile__"]) :is(body, [class*="CommonLayout_root"][class*="DefaultLayout_rootNewVibe"]) {
+html.colorize-new-wave-page[data-pc-vibe-mobile] :is(body, [class*="CommonLayout_root"][class*="DefaultLayout_rootNewVibe"]) {
   height: 100dvh !important;
 }
-html:root.colorize-new-wave-page[data-pulsecolor-minimal-vibe]:has([class*="VibePage_context_mobile__"]) :is([class*="VibePage_player__"], [class*="VibePage_context__"]) {
+html:root.colorize-new-wave-page[data-pulsecolor-minimal-vibe][data-pc-vibe-mobile] :is([class*="VibePage_player__"], [class*="VibePage_context__"]) {
   --pc-only-player-x: 0px;
 }
 /* PulseSync inserts the device button in the same slot as YM's absolute
    paused-state like button. Let them occupy separate slots on mobile. */
-html:root.colorize-new-wave-page[data-pulsecolor-minimal-vibe]:has([class*="VibePage_context_mobile__"]) .PulseSync_waveSideControls_right > [data-test-id="LIKE_BUTTON"][class*="mobilePaused"] {
+html:root.colorize-new-wave-page[data-pulsecolor-minimal-vibe][data-pc-vibe-mobile] .PulseSync_waveSideControls_right > [data-test-id="LIKE_BUTTON"][class*="mobilePaused"] {
   position: relative !important;
   inset: auto !important;
   flex-shrink: 0;
