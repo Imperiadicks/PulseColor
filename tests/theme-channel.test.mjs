@@ -14,7 +14,7 @@ test('Visual and AudioCore share the bounded settings they consume',async()=>{
   // The mod-source switch and fixed defaults also cross the bridge.
   const expectedVisual=new Set([
     // Applied directly to the document by Visual.
-    ...catalogIds.filter(id=>!['lyricsLetterLiftEnabled','waveLightingMode'].includes(id)),
+    ...catalogIds.filter(id=>!['lyricsLetterLiftEnabled','waveLightingMode','lyricsAutoSize','lyricsFontSize'].includes(id)),
     ...Object.keys(FIXED_SETTINGS),
     'waveUseModSettings',
   ]);

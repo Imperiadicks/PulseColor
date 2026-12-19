@@ -633,8 +633,9 @@ html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_context__"] > [data-te
   margin: 0 !important;
   transition: opacity 80ms ease-out, visibility 0s !important;
 }
-/* Settings and playback stay separate, simultaneously usable surfaces. */
-html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_player__"][data-pc-vibe-dock] {
+/* In Only Player, keep playback docked above the footer both with and
+   without the settings dialog. The runtime recalculates the safe offset. */
+html:root[data-pulsecolor-minimal-vibe] [class*="VibePage_player__"] {
   --pc-only-player-y: var(--pc-vibe-settings-player-shift, 0px);
 }
 
