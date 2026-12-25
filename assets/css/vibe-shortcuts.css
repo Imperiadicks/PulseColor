@@ -18,8 +18,11 @@ html.colorize-new-wave-page [class*="VibePage_root__"] {
 
 /* YM puts the right gutter on main and cancels it on the outer grid item.
    The themed border belongs to the outer item, so let grid padding own it. */
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled] [class*="CommonLayout_root"] > [class*="Content_root_newVibe__"],
-html.colorize-new-wave-page[data-pc-wave-toolbar-enabled] [class*="Content_root_newVibe__"] > [class*="Content_main_newVibe__"] {
+html:root [class*="CommonLayout_root"]:has(> [class*="CommonLayout_content__"]) {
+    padding-inline-end: var(--ym-spacer-size-xs, .5rem) !important;
+}
+html.colorize-new-wave-page [class*="CommonLayout_root"] > [class*="Content_root_newVibe__"],
+html.colorize-new-wave-page [class*="Content_root_newVibe__"] > [class*="Content_main_newVibe__"] {
     margin-inline-end: 0 !important;
 }
 
