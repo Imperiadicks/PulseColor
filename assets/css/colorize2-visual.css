@@ -147,8 +147,15 @@ html:root:root [class*="PlayerBarDesktopWithBackgroundProgressBar_root__"] {
     background: color-mix(in srgb, var(--ym-controls-color-accent-default-enabled) 25%, transparent) !important;
 }
 
-:is(.ym-dark-theme, .ym-light-theme) :is([class*="VibePlayerbarMeta_trackNameText__"], [class*="VibePlayerbarMeta_timecodeOverlay__"]) {
-    color: var(--ym-controls-color-secondary-text-enabled_variant) !important;
+html:root [data-test-id="VIBE_PLAYERBAR"] :is(
+    [class*="VibePlayerbarMeta_trackNameText__"],
+    [class*="VibePlayerbarMeta_timecodeOverlay__"],
+    [class*="VibePlayerbarTimecodeContent_trackName__"],
+    [class*="VibePlayerbarTrackName_trackNameText__"]
+),
+html:root [data-pc-fullscreen-layout="controls"] [class*="FullscreenPlayerDesktopContent_title"] :is([data-test-id="TRACK_TITLE"], .pc-fs-title-track > span) {
+    color: var(--ym-controls-color-secondary-text-enabled_variant, var(--ym-controls-color-primary-text-enabled)) !important;
+    -webkit-text-fill-color: currentColor !important;
 }
 
 
@@ -453,7 +460,9 @@ html:root :is(body[data-pc-vibe-appearance="light"], body.ym-light-theme) :is(
     margin-top: 5px;
 }
 
-:is(.ym-dark-theme, .ym-light-theme) .QYIUcw5hsJgmlwLrB5fw {
+/* The wordmark sets its own yellow token. Override it at the SVG so
+   changes to the generated logo class cannot reset the palette. */
+html:root [class*="NavbarDesktop_logoLink"] svg {
     --ym-logo-text-color: var(--ym-logo-color-primary-variant) !important;
 }
 
@@ -936,8 +945,8 @@ html:root main[class*="Content_main"] > [data-test-id="LANDING_PAGE"]
     transition: none !important;
 }
 
-/* Stable semantic pins: no changes to native links, drag handles or artwork. */
-html:root [data-test-id="PIN_ITEM"] {
+/* Scale each playlist together with its overlaid play button. */
+html:root :is([data-test-id="PIN_ITEM"], .ps-playlist-folders__item) {
     transform-origin: left center;
     transition: scale 220ms cubic-bezier(.22, 1, .36, 1) !important;
 }
@@ -950,7 +959,8 @@ html:root [data-test-id="PIN_ITEM"]:is(:hover, :focus-within):not([aria-disabled
     color: var(--ym-controls-color-primary-text-hovered) !important;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    html:root [data-test-id="PIN_ITEM"]:is(:hover, :focus-within):not([aria-disabled="true"]) {
+    html:root [data-test-id="PIN_ITEM"]:is(:hover, :focus-within):not([aria-disabled="true"]),
+    html:root .ps-playlist-folders__item:is(:hover, :focus-within):has(> .ps-playlist-folders__entry:enabled:not([aria-disabled="true"])) {
         scale: 1.04;
     }
 }
@@ -967,6 +977,7 @@ html:root .ps-playlist-folders__cover[data-wave="true"] > img[src*="/get-music-m
     mix-blend-mode: luminosity;
 }
 @media (prefers-reduced-motion: reduce) {
+    html:root .ps-playlist-folders__item,
     html:root [data-test-id="PIN_ITEM"],
     html:root [data-test-id="PIN_TITLE"],
     html:root [data-test-id="PIN_TITLE"] span {

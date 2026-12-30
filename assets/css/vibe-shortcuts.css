@@ -165,6 +165,38 @@ html:root:root.colorize-new-wave-page:not([data-pc-dev-fullscreen]) :is(
     background-color: color-mix(in srgb, var(--ym-controls-color-primary-outline-enabled) 65%, transparent) !important;
 }
 
+/* YM's redesigned trigger splits the current context and chevron across
+   two rows. Keep the original single-line pill for both wave controls. */
+html:root:root :is([data-test-id="VIBE_PAGE_CONTEXT_MENU_BUTTON"], [data-pc-vibe-settings])[class*="VibeContextButton_trigger_redesigned__"] {
+    border-radius: var(--ym-radius-size-xxxl, 100px);
+    padding-block: var(--ym-spacer-size-xs, 8px);
+    padding-inline: var(--ym-spacer-size-xl, 20px) var(--ym-spacer-size-m, 12px);
+    color: var(--ym-logo-color-primary-player);
+}
+
+html:root [class*="VibeContextButton_label_redesigned__"]:has(> [class*="VibeContextButton_contextSubtitle__"]) {
+    flex-direction: row;
+    max-width: 100%;
+}
+
+html:root [class*="VibeContextButton_labelTitle_redesigned__"]:has(+ [class*="VibeContextButton_contextSubtitle__"]) {
+    display: contents;
+}
+
+html:root [class*="VibeContextButton_labelTitle_redesigned__"]:has(+ [class*="VibeContextButton_contextSubtitle__"]) [class*="VibeContextButton_labelHeading__"] {
+    display: none;
+}
+
+html:root [class*="VibeContextButton_label_redesigned__"] > [class*="VibeContextButton_contextSubtitle__"] {
+    order: -1;
+    display: block;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: inherit;
+}
+
 html:root [data-pc-vibe-settings] [data-pc-vibe-chevron] {
     transform: rotate(0deg);
     transition: transform 220ms ease;

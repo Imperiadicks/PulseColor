@@ -381,6 +381,11 @@ html:root :is(button,[role="button"],a[href]) :is(svg,use,path) {
   background: var(--ym-controls-color-secondary-default-hovered) !important;
 }
 
+html:root button[class*="CommonPageHeader_playControl__"]:not(:disabled, [aria-disabled="true"]) > span {
+  color: var(--ym-controls-color-secondary-text-enabled_variant, var(--ym-controls-color-primary-text-enabled)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
 /* Playlist Folder participates in the sidebar's available height. Its own
    scrollport, DnD controls and mosaic artwork remain owned by the addon. */
 aside [class*="NavbarDesktop_root__"]:has([data-ps-playlist-folders-mount]) > [class*="NavbarDesktop_scrollableContainer__"] {
@@ -855,9 +860,6 @@ html[data-pulsecolor-content-reveal] [class*="Content_main"] :is([class*="Shimme
   background-color: var(--ym-controls-color-secondary-card-enabled);
 }
 
-.QYIUcw5hsJgmlwLrB5fw {
-  --ym-logo-text-color: var(--ym-logo-color-primary-variant) !important;
-}
 
 .VibePlayerControls_withYellowPlayButton__vnoer,
 .VibePlayerControls_skipButton__z57B_ {

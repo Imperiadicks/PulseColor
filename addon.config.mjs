@@ -6,7 +6,7 @@ const addonConfig = {
   name: "PulseColor",
   description: "Тема для Яндекс Музыки. Требуется PulseColorVisual с модулем AudioCore.",
   type: "theme",
-  version: "2.1.4",
+  version: "2.2.0",
   author: ["imperiadicks"],
   image: "Assets/image.png",
   banner: "Assets/Banner.png",
